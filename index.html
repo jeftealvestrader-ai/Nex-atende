@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<title>Nex Atendente | AppNex</title>
+<style>
+:root{--navy:#102b46;--navy2:#183d5e;--green:#16a36a;--green2:#0d8555;--mint:#e9f8f1;--bg:#f4f7f9;--card:#fff;--text:#172b3a;--muted:#71808c;--line:#e6edf1;--red:#d94b4b;--shadow:0 8px 28px rgba(16,43,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.app{max-width:1180px;margin:auto;min-height:100vh}.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #102b4622}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.5px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#28c987,#0e8556);display:grid;place-items:center;font-weight:900;font-size:19px}.brand small{display:block;font-size:10px;color:#b7d6ca;letter-spacing:1.8px;font-weight:700}.topright{display:flex;align-items:center;gap:12px;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:#e4f7ed;color:#087849;display:grid;place-items:center;font-weight:800}
+main{padding:24px 22px 100px}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:6px 0 22px}.welcome h1{margin:0;font-size:25px;letter-spacing:-.8px}.welcome p{margin:6px 0 0;color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 11px;background:var(--mint);color:#087849;font-size:11px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel,.formcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px}.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat .value{font-size:27px;font-weight:850;margin-top:8px;letter-spacing:-1px}.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}.staticon{width:34px;height:34px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:17px;margin-bottom:12px}
+.contentgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:17px}.panel{padding:19px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h2,.formcard h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:13px}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--text);margin-bottom:5px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;color:var(--text);font-weight:750}.quick button span{display:block;font-size:21px;margin-bottom:8px}.quick button small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}.navinner{width:min(100%,760px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:transparent;color:#7b8993;border-radius:12px;padding:8px 3px;font-size:11px;font-weight:700}.nav button .ico{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green);background:var(--mint)}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 16px;font-weight:800;font-size:13px}.btn:hover{background:var(--green2)}.btn.secondary{background:var(--navy2)}.btn.light{background:var(--mint);color:#087849}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:8px 11px;font-size:12px}.btn.full{width:100%}
+.view{display:none}.view.active{display:block}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 18px}.sectiontitle h1{margin:0;font-size:23px;letter-spacing:-.6px}.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.itemmain{min-width:0}.itemname{font-weight:800;font-size:14px;overflow-wrap:anywhere}.itemmeta{font-size:12px;color:var(--muted);margin-top:4px}.itemactions{display:flex;gap:7px;flex-shrink:0}.price{font-weight:850;color:var(--green);white-space:nowrap}
+.formcard{padding:20px;max-width:760px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#435461}.field input,.field textarea,.field select{width:100%;border:1px solid #dce5ea;background:#fff;border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #16a36a18}.field textarea{min-height:94px;resize:vertical}.formactions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.notice{border-radius:13px;padding:12px 14px;background:#fff8e8;color:#795817;font-size:12px;line-height:1.5;margin:0 0 16px}.successnotice{background:var(--mint);color:#087849}.authwrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#e3f8ed,transparent 40%),var(--bg)}.authcard{width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.authbrand{display:flex;align-items:center;gap:11px;margin-bottom:24px}.authbrand h1{font-size:20px;margin:0}.authbrand p{font-size:11px;color:var(--muted);margin:3px 0 0}.authcard h2{font-size:22px;margin:0 0 6px}.authcard>p{color:var(--muted);font-size:13px;margin:0 0 20px}.authcard .field{margin-bottom:13px}.authswitch{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.linkbtn{border:0;background:transparent;color:var(--green2);font-weight:800;padding:4px}.msg{font-size:12px;margin-top:12px;color:var(--red);line-height:1.45}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#17364e;color:#fff;padding:12px 17px;border-radius:12px;font-size:13px;z-index:50;box-shadow:var(--shadow);max-width:90%;text-align:center}
+@media(max-width:760px){main{padding:20px 14px 100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px}.stat .value{font-size:24px}.contentgrid{grid-template-columns:1fr}.welcome h1{font-size:22px}.topbar{padding:0 14px}.topright #userEmail{display:none}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectiontitle{align-items:flex-start}.sectiontitle .btn{padding:10px 12px}}
+@media(min-width:761px){.nav{position:sticky;bottom:0;border:1px solid var(--line);border-radius:16px;margin:0 22px 15px}.navinner{width:100%}}
+</style>
+</head>
+<body>
+<div id="authScreen" class="authwrap">
+  <div class="authcard">
+    <div class="authbrand"><div class="brandmark">N</div><div><h1>Nex Atendente</h1><p>UMA SOLUÇÃO APPNEX</p></div></div>
+    <h2 id="authTitle">Bem-vindo!</h2><p id="authSubtitle">Entre para administrar seu atendimento inteligente.</p>
+    <form id="authForm">
+      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@empresa.com"></div>
+      <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo de 6 caracteres"></div>
+      <div class="field hidden" id="confirmWrap"><label for="confirmPassword">Confirmar senha</label><input id="confirmPassword" type="password" minlength="6" placeholder="Repita sua senha"></div>
+      <button class="btn full" id="authSubmit" type="submit">Entrar</button>
+    </form>
+    <div class="authswitch"><span id="authSwitchText">Ainda não tem conta?</span> <button class="linkbtn" id="authSwitch" type="button">Criar conta</button></div>
+    <div class="msg" id="authMessage" role="status"></div>
+  </div>
+</div>
+<div id="appScreen" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">N</div><div>NEX ATENDENTE<small>APPNEX</small></div></div>
+    <div class="topright"><span id="userEmail"></span><div class="avatar" id="avatar">N</div><button class="btn small secondary" id="logoutBtn">Sair</button></div>
+  </header>
+  <main>
+    <section class="view active" id="view-home">
+      <div class="welcome"><div><h1 id="welcomeTitle">Olá! 👋</h1><p>Veja como está seu negócio hoje.</p></div><span class="pill">● Conta conectada</span></div>
+      <div class="grid">
+        <div class="stat"><div class="staticon">🏢</div><div class="label">Meu negócio</div><div class="value" id="statBusiness">—</div><div class="hint">Perfil da empresa</div></div>
+        <div class="stat"><div class="staticon">🛍️</div><div class="label">Produtos e serviços</div><div class="value" id="statProducts">0</div><div class="hint">Itens cadastrados</div></div>
+        <div class="stat"><div class="staticon">🤖</div><div class="label">Atendente IA</div><div class="value" style="font-size:19px">Em preparação</div><div class="hint">Disponível na próxima etapa</div></div>
+        <div class="stat"><div class="staticon">✨</div><div class="label">Seu plano</div><div class="value" style="font-size:19px">Teste grátis</div><div class="hint">Configuração comercial futura</div></div>
+      </div>
+      <div class="contentgrid">
+        <div class="panel"><div class="panelhead"><h2>Comece por aqui</h2><span class="muted">Configuração</span></div><div class="quick">
+          <button data-go="business"><span>🏢</span>Dados da empresa<small>Configure seu negócio</small></button>
+          <button data-go="products"><span>🛍️</span>Produtos e serviços<small>Cadastre o que oferece</small></button>
+          <button data-go="profile"><span>🔗</span>Link de atendimento<small>Preparado para ativação</small></button>
+          <button data-go="settings"><span>⚙️</span>Configurações<small>Preferências da conta</small></button>
+        </div></div>
+        <div class="panel"><div class="panelhead"><h2>Checklist inicial</h2></div><div id="checklist" class="list"><div class="empty">Carregando configuração...</div></div></div>
+      </div>
+    </section>
+    <section class="view" id="view-business">
+      <div class="sectiontitle"><div><h1>Dados da empresa</h1><p class="muted">Essas informações serão usadas pela sua atendente.</p></div></div>
+      <div class="formcard"><form id="businessForm"><div class="formgrid">
+        <div class="field full"><label for="businessName">Nome da empresa *</label><input id="businessName" required maxlength="90" placeholder="Ex.: Loja da Maria"></div>
+        <div class="field"><label for="businessType">Segmento</label><select id="businessType"><option value="">Selecione</option><option>Loja</option><option>Salão de beleza</option><option>Confeitaria</option><option>Clínica</option><option>Prestador de serviços</option><option>Restaurante</option><option>Oficina</option><option>Outro</option></select></div>
+        <div class="field"><label for="businessPhone">WhatsApp de contato</label><input id="businessPhone" inputmode="tel" placeholder="(11) 99999-9999"></div>
+        <div class="field full"><label for="businessDescription">Descrição do negócio</label><textarea id="businessDescription" maxlength="1000" placeholder="Conte o que sua empresa faz e como atende seus clientes."></textarea></div>
+        <div class="field"><label for="businessAddress">Endereço</label><input id="businessAddress" placeholder="Rua, número, bairro"></div>
+        <div class="field"><label for="businessCity">Cidade / Estado</label><input id="businessCity" placeholder="Ex.: Cotia - SP"></div>
+        <div class="field"><label for="businessHours">Horário de funcionamento</label><input id="businessHours" placeholder="Seg a Sex, 08h às 18h"></div>
+        <div class="field"><label for="businessInstagram">Instagram</label><input id="businessInstagram" placeholder="@suaempresa"></div>
+      </div><div class="formactions"><button class="btn" type="submit">Salvar dados da empresa</button></div></form></div>
+    </section>
+    <section class="view" id="view-products">
+      <div class="sectiontitle"><div><h1>Produtos e serviços</h1><p class="muted">Cadastre o que sua empresa oferece.</p></div><button class="btn" id="newProductBtn">+ Adicionar</button></div>
+      <div class="panel"><div class="panelhead"><h2>Seu catálogo</h2><span class="muted" id="productCount">0 itens</span></div><div id="productList" class="list"><div class="empty"><b>Nenhum item cadastrado</b>Adicione seu primeiro produto ou serviço.</div></div></div>
+    </section>
+    <section class="view" id="view-profile">
+      <div class="sectiontitle"><div><h1>Link de atendimento</h1><p class="muted">Prepare o endereço público para seus clientes.</p></div></div>
+      <div class="panel"><div class="notice">O atendimento público com IA será ativado na segunda etapa, após a integração segura com a OpenAI e o Cloudflare Worker.</div><h2>Seu endereço público</h2><p class="muted">O link será criado usando o identificador da sua empresa. Nesta versão, a página pública ainda não recebe mensagens.</p><div class="field" style="margin-top:14px"><label>Identificador da empresa</label><input id="companySlug" readonly value="Será criado ao salvar os dados da empresa"></div><div class="formactions"><button class="btn light" id="copySlugBtn" type="button">Copiar identificador</button></div></div>
+    </section>
+    <section class="view" id="view-settings">
+      <div class="sectiontitle"><div><h1>Configurações</h1><p class="muted">Preferências da sua conta.</p></div></div>
+      <div class="panel"><h2>Conta</h2><p class="muted" id="settingsEmail"></p><div class="formactions"><button class="btn danger" id="settingsLogout" type="button">Sair da conta</button></div></div>
+      <div class="panel" style="margin-top:14px"><h2>Sobre o Nex Atendente</h2><p class="muted">Versão 1.0 • Produto AppNex</p><p class="muted">Nesta etapa: autenticação, perfil da empresa e catálogo salvos no Firebase.</p></div>
+    </section>
+  </main>
+  <nav class="nav"><div class="navinner">
+    <button class="active" data-view="home"><span class="ico">⌂</span>Início</button>
+    <button data-view="business"><span class="ico">🏢</span>Empresa</button>
+    <button data-view="products"><span class="ico">🛍️</span>Catálogo</button>
+    <button data-view="settings"><span class="ico">☰</span>Menu</button>
+  </div></nav>
+</div>
+<div id="productModal" class="authwrap hidden" style="position:fixed;inset:0;z-index:40;background:#102b4677">
+  <div class="authcard" style="width:min(100%,520px)">
+    <div class="panelhead"><h2 id="productModalTitle">Novo produto ou serviço</h2><button class="btn light small" id="closeProductModal" type="button">Fechar</button></div>
+    <form id="productForm">
+      <div class="field"><label for="productName">Nome *</label><input id="productName" required maxlength="100" placeholder="Ex.: Bolo de chocolate"></div>
+      <div class="field" style="margin-top:12px"><label for="productType">Tipo</label><select id="productType"><option value="Produto">Produto</option><option value="Serviço">Serviço</option></select></div>
+      <div class="field" style="margin-top:12px"><label for="productPrice">Preço (R$)</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="0,00"></div>
+      <div class="field" style="margin-top:12px"><label for="productDescription">Descrição</label><textarea id="productDescription" maxlength="500" placeholder="Detalhes, opções ou informações importantes"></textarea></div>
+      <div class="formactions"><button class="btn" type="submit">Salvar item</button><button class="btn light" type="button" id="cancelProduct">Cancelar</button></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* =========================================================
+   CONFIGURAÇÃO FIREBASE
+   Substitua os valores abaixo pelos dados do seu projeto.
+   Firebase Console > Configurações do projeto > Seus apps > Web.
+   Nunca coloque aqui chaves secretas de OpenAI ou Mercado Pago.
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyAsEBzKruJnGfludAPJ6Lit7P3GjqVrxYc",
+  authDomain: "nex-atendente.firebaseapp.com",
+  projectId: "nex-atendente",
+  storageBucket: "nex-atendente.firebasestorage.app",
+  messagingSenderId: "376076883786",
+  appId: "1:376076883786:web:bf4393aa329f30334253b3",
+  measurementId: "G-P2BPTH6E3Y"
+};
+
+const firebaseConfigured = Object.values(firebaseConfig).every(v => v && !String(v).includes("COLOQUE") && !String(v).includes("SEU_PROJETO") && !String(v).includes("SEU_SENDER"));
+const $ = id => document.getElementById(id);
+let auth, db, currentUser = null, productEditId = null, authMode = "login", productsCache = [];
+
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3000)}
+function friendlyError(error){
+  const code=error?.code||"";
+  const map={"auth/email-already-in-use":"Este e-mail já possui cadastro.","auth/invalid-email":"E-mail inválido.","auth/weak-password":"A senha deve ter pelo menos 6 caracteres.","auth/invalid-credential":"E-mail ou senha incorretos.","auth/user-not-found":"Conta não encontrada.","auth/wrong-password":"Senha incorreta.","permission-denied":"Acesso negado. Confira as regras do Firestore.","unavailable":"Firebase temporariamente indisponível."};
+  return map[code]||error?.message||"Ocorreu um erro. Tente novamente.";
+}
+function showAuthMessage(msg="",isError=true){$("authMessage").textContent=msg;$("authMessage").style.color=isError?"var(--red)":"var(--green2)"}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authTitle").textContent=signup?"Crie sua conta":"Bem-vindo!";$("authSubtitle").textContent=signup?"Comece a configurar o atendimento da sua empresa.":"Entre para administrar seu atendimento inteligente.";$("authSubmit").textContent=signup?"Criar minha conta":"Entrar";$("confirmWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSwitchText").textContent=signup?"Já possui uma conta?":"Ainda não tem conta?";$("authSwitch").textContent=signup?"Entrar":"Criar conta";showAuthMessage("")}
+$("authSwitch").addEventListener("click",()=>setAuthMode(authMode==="login"?"signup":"login"));
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!firebaseConfigured){showAuthMessage("Configure primeiro os dados do Firebase no início do código HTML.");return}
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  if(authMode==="signup"&&password!==$("confirmPassword").value){showAuthMessage("As senhas não coincidem.");return}
+  $("authSubmit").disabled=true;$("authSubmit").textContent="Aguarde...";
+  try{if(authMode==="signup"){const cred=await createUserWithEmailAndPassword(auth,email,password);await ensureUserProfile(cred.user)}else{await signInWithEmailAndPassword(auth,email,password)}}catch(err){showAuthMessage(friendlyError(err))}finally{$("authSubmit").disabled=false;$("authSubmit").textContent=authMode==="signup"?"Criar minha conta":"Entrar"}
+});
+async function ensureUserProfile(user){
+  const ref=doc(db,"nexAtendenteUsuarios",user.uid);const snap=await getDoc(ref);
+  if(!snap.exists())await setDoc(ref,{uid:user.uid,email:user.email||"",createdAt:serverTimestamp(),status:"active",product:"nex_atendente"});
+}
+function companyRef(){return doc(db,"nexAtendenteEmpresas",currentUser.uid)}
+function productCollection(){return collection(db,"nexAtendenteEmpresas",currentUser.uid,"produtos")}
+async function ensureCompany(){
+  const ref=companyRef(),snap=await getDoc(ref);
+  if(!snap.exists())await setDoc(ref,{ownerUid:currentUser.uid,email:currentUser.email||"",name:"",type:"",phone:"",description:"",address:"",city:"",hours:"",instagram:"",slug:"empresa-"+currentUser.uid.slice(0,8),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  return (await getDoc(ref)).data();
+}
+function slugify(text){return (text||"empresa").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45)||"empresa"}
+async function loadDashboard(){
+  const data=await ensureCompany();$("businessName").value=data.name||"";$("businessType").value=data.type||"";$("businessPhone").value=data.phone||"";$("businessDescription").value=data.description||"";$("businessAddress").value=data.address||"";$("businessCity").value=data.city||"";$("businessHours").value=data.hours||"";$("businessInstagram").value=data.instagram||"";
+  $("statBusiness").textContent=data.name?data.name.slice(0,15):"Pendente";$("companySlug").value=data.slug||"";
+  $("welcomeTitle").textContent="Olá"+(data.name?", "+data.name:"")+"! 👋";
+  $("userEmail").textContent=currentUser.email||"";$("settingsEmail").textContent=currentUser.email||"";$("avatar").textContent=(data.name||currentUser.email||"N").charAt(0).toUpperCase();
+  await loadProducts();renderChecklist(data);
+}
+function renderChecklist(data){
+  const tasks=[["Dados da empresa",!!data.name,"business"],["Descrição do negócio",!!data.description,"business"],["Primeiro produto ou serviço",productsCache.length>0,"products"]];
+  $("checklist").innerHTML=tasks.map(([label,done,view])=>`<div class="item"><div class="itemmain"><div class="itemname">${done?"✓ ":"○ "}${label}</div><div class="itemmeta">${done?"Concluído":"Pendente"}</div></div><button class="btn small ${done?"light":""}" data-go="${view}">${done?"Ver":"Configurar"}</button></div>`).join("");
+}
+$("businessForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!currentUser)return;
+  const name=$("businessName").value.trim();if(!name){toast("Informe o nome da empresa.");return}
+  const data={ownerUid:currentUser.uid,email:currentUser.email||"",name,type:$("businessType").value,phone:$("businessPhone").value.trim(),description:$("businessDescription").value.trim(),address:$("businessAddress").value.trim(),city:$("businessCity").value.trim(),hours:$("businessHours").value.trim(),instagram:$("businessInstagram").value.trim(),slug:slugify(name)+"-"+currentUser.uid.slice(0,5),updatedAt:serverTimestamp()};
+  try{await setDoc(companyRef(),data,{merge:true});toast("Dados da empresa salvos!");await loadDashboard()}catch(err){toast(friendlyError(err))}
+});
+async function loadProducts(){
+  const q=query(productCollection(),orderBy("createdAt","desc"));const snap=await getDocs(q);productsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("statProducts").textContent=productsCache.length;$("productCount").textContent=productsCache.length+" itens";
+  if(!productsCache.length){$("productList").innerHTML='<div class="empty"><b>Nenhum item cadastrado</b>Adicione seu primeiro produto ou serviço.</div>'}
+  else $("productList").innerHTML=productsCache.map(p=>`<div class="item"><div class="itemmain"><div class="itemname">${escapeHtml(p.name||"Sem nome")}</div><div class="itemmeta">${escapeHtml(p.type||"Produto")}${p.description?" • "+escapeHtml(p.description):""}</div></div><div class="itemactions"><span class="price">${formatPrice(p.price)}</span><button class="btn light small" data-edit="${p.id}">Editar</button><button class="btn danger small" data-delete="${p.id}">Excluir</button></div></div>`).join("");
+  const company=(await getDoc(companyRef())).data()||{};renderChecklist(company);
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function formatPrice(value){const n=Number(value);return Number.isFinite(n)&&n>0?n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"A combinar"}
+function openProductModal(product=null){
+  productEditId=product?.id||null;$("productModalTitle").textContent=product?"Editar produto ou serviço":"Novo produto ou serviço";
+  $("productName").value=product?.name||"";$("productType").value=product?.type||"Produto";$("productPrice").value=product?.price??"";$("productDescription").value=product?.description||"";
+  $("productModal").classList.remove("hidden");
+}
+function closeProductModal(){$("productModal").classList.add("hidden");$("productForm").reset();productEditId=null}
+$("newProductBtn").addEventListener("click",()=>openProductModal());$("closeProductModal").addEventListener("click",closeProductModal);$("cancelProduct").addEventListener("click",closeProductModal);
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();const data={name:$("productName").value.trim(),type:$("productType").value,price:$("productPrice").value===""?null:Number($("productPrice").value),description:$("productDescription").value.trim(),updatedAt:serverTimestamp()};
+  if(!data.name){toast("Informe o nome do item.");return}
+  try{if(productEditId)await updateDoc(doc(productCollection(),productEditId),data);else await addDoc(productCollection(),{...data,createdAt:serverTimestamp()});closeProductModal();await loadProducts();toast("Item salvo com sucesso!")}catch(err){toast(friendlyError(err))}
+});
+$("productList").addEventListener("click",async e=>{
+  const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
+  if(edit){const p=productsCache.find(x=>x.id===edit.dataset.edit);if(p)openProductModal(p)}
+  if(del){const p=productsCache.find(x=>x.id===del.dataset.delete);if(p&&confirm(`Excluir "${p.name}"?`)){try{await deleteDoc(doc(productCollection(),p.id));await loadProducts();toast("Item excluído.")}catch(err){toast(friendlyError(err))}}}
+});
+function navigate(view){
+  document.querySelectorAll(".view").forEach(el=>el.classList.remove("active"));$("view-"+view)?.classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelector(".nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)navigate(b.dataset.view)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)navigate(b.dataset.go)});
+$("copySlugBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("companySlug").value);toast("Identificador copiado.")}catch{toast("Não foi possível copiar neste navegador.")}});
+async function logout(){try{await signOut(auth)}catch(err){toast(friendlyError(err))}}
+$("logoutBtn").addEventListener("click",logout);$("settingsLogout").addEventListener("click",logout);
+
+if(firebaseConfigured){
+  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+    onAuthStateChanged(auth,async user=>{
+      currentUser=user;
+      if(user){$("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");try{await ensureUserProfile(user);await loadDashboard()}catch(err){toast(friendlyError(err))}}
+      else{$("appScreen").classList.add("hidden");$("authScreen").classList.remove("hidden")}
+    });
+  }catch(err){showAuthMessage("Erro ao iniciar Firebase: "+friendlyError(err))}
+}else{
+  showAuthMessage("Configure o Firebase no bloco firebaseConfig no início do JavaScript para ativar login e salvamento na nuvem.");
+}
+</script>
+</body>
+</html>
